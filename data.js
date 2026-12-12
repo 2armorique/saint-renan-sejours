@@ -1,6 +1,6 @@
 // Modifiez ce fichier pour changer le nom du site, le contact et les tarifs.
 window.SITE = {
-  accessKey: "",                       // clé publique Web3Forms (vide = envoi non activé)
+  accessKey: "cf1b40df-2950-4f51-941c-0774ec81df9b",                       // clé publique Web3Forms (vide = envoi non activé)
   formEndpoint: "",                    // adresse du service de formulaire (vide = envoi non activé)
   nom: "Saint-Renan Séjours",          // nom provisoire
   ville: "Saint-Renan, Finistère"
