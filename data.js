@@ -4,24 +4,25 @@ window.SITE = {
   email: "2armorique@gmail.com",       // adresse qui reçoit les demandes
   ville: "Saint-Renan, Finistère"
 };
+window.TARIF_NOTE = "Tarif variable selon la période et le nombre de voyageurs ; le prix exact vous est confirmé par e-mail lors de votre demande.";
 window.LOGEMENTS = [
   { id:"rdc", nom:"Studio centre-ville", court:"Studio 25 m² pour 2 voyageurs", voyageurs:2, chambres:1, lits:"1 lit double", surface:25, nbPhotos:5,
-    note:"4,69", avis:90, prix:null,
+    note:"4,69", avis:90, prix:"35 à 68 € la nuit",
     resume:"Studio lumineux au rez-de-chaussée, à 150 m du centre de Saint-Renan. Accès autonome à toute heure.",
     description:["Studio de 25 m² rénové et décoré avec goût. Une pièce principale avec coin nuit et placard, une cuisine ouverte équipée et une salle d'eau avec douche, WC et sèche-serviettes.","Trois grandes fenêtres avec stores électriques. Lit double préparé avant votre arrivée, draps et serviettes fournis."],
     equipements:["Wi-Fi gratuit","Smart TV","Plaque à induction","Micro-ondes et réfrigérateur","Machine à café à capsules","Linge de lit et serviettes","Accès autonome par code","Non-fumeur"] },
   { id:"e1g", nom:"Appartement 1er étage gauche", court:"Appartement pour 2 voyageurs", voyageurs:2, chambres:1, lits:"1 lit double", surface:null, nbPhotos:7,
-    note:"4,77", avis:131, prix:null,
+    note:"4,77", avis:131, prix:"35 à 68 € la nuit",
     resume:"Appartement avec chambre indépendante, à quelques pas du centre médiéval. Parking gratuit devant l'immeuble.",
     description:["Appartement charmant au 1er étage sans ascenseur d'une petite copropriété paisible, récemment remis à neuf, décoré dans des tons apaisants.","Cuisine ouverte équipée, table à manger, coin salon avec canapé, chambre lumineuse avec volets électriques et literie de qualité, salle de bain avec douche."],
     equipements:["Wi-Fi gratuit","Parking gratuit devant l'immeuble","Cuisine ouverte équipée","Four, micro-ondes, réfrigérateur","Machine à café à capsules","Linge de lit et serviettes","Accès autonome par code","Non-fumeur"] },
   { id:"e1d", nom:"2 pièces 55 m², 1er étage droite", court:"2 pièces pour 4 voyageurs", voyageurs:4, chambres:1, lits:"1 lit double + canapé convertible", surface:55, nbPhotos:8,
-    note:"4,93", avis:45, prix:null,
+    note:"4,93", avis:45, prix:"35 à 68 € la nuit",
     resume:"Appartement refait à neuf avec chambre séparée et salon à canapé convertible. Coup de cœur voyageurs sur Airbnb.",
     description:["2 pièces de 55 m² entièrement refait à neuf, au 1er étage sans ascenseur d'une petite copropriété calme. Idéal pour 4 personnes dans 2 couchages séparés.","Salon avec canapé convertible ferme 140 x 200 (3e personne ou couple, supplément de 10 € par nuit, non préparé avant l'arrivée), chambre avec lit double, salle de bain avec baignoire, petite machine à laver et WC séparés."],
     equipements:["Wi-Fi gratuit","Télé connectée","Parking gratuit devant l'immeuble","Cuisine ouverte équipée","Machine à laver","Baignoire et sèche-serviettes","Linge de lit et serviettes","Accès autonome par code","Non-fumeur"] },
   { id:"e2", nom:"3 pièces 60 m², 2e étage", court:"3 pièces pour 4 voyageurs", voyageurs:4, chambres:2, lits:"2 lits doubles + canapé-lit", surface:60, nbPhotos:7,
-    note:null, avis:0, prix:null,
+    note:null, avis:0, prix:"35 à 68 € la nuit",
     resume:"Grand appartement de deux chambres au centre-ville, avec stationnement gratuit devant l'immeuble.",
     description:["Appartement de 60 m² rénové, au 2e étage sans ascenseur d'une petite résidence du centre-ville. Deux chambres avec lit double, salon-salle à manger, cuisine ouverte, WC séparés et salle d'eau.","Lit préparé avant votre arrivée, linge de lit et de toilette fournis."],
     equipements:["Wi-Fi gratuit","Télévision","Parking gratuit devant l'immeuble","Cuisine ouverte équipée","Machine à café à capsules","Sèche-cheveux","Linge de lit et serviettes","Accès autonome par code","Non-fumeur"] }

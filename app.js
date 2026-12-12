@@ -14,7 +14,7 @@ return `<a class="card" href="logement.html?id=${l.id}"><img src="${photos(l)[0]
 function initLogement(){common();const id=new URLSearchParams(location.search).get('id'),l=LOGEMENTS.find(x=>x.id===id)||LOGEMENTS[0];
 document.title=l.nom+' · '+SITE.nom;$('#titre').textContent=l.nom;
 $('#sous').textContent=`${l.court} · ${l.chambres} chambre${l.chambres>1?'s':''} · ${l.lits}${l.surface?' · '+l.surface+' m²':''} · ${SITE.ville}`+(l.note?` · ★ ${l.note} (${l.avis} avis)`:'');
-const ph=photos(l);$('#gal').innerHTML=ph.slice(0,5).map((p,i)=>`<img src="${p}" alt="${l.nom}, photo ${i+1}" data-i="${i}">`).join('');
+$('#sous').insertAdjacentHTML('afterend',`<p class=\"meta\" style=\"margin:.4rem 0\"><b>${l.prix}</b> · ${TARIF_NOTE}</p>`);const ph=photos(l);$('#gal').innerHTML=ph.slice(0,5).map((p,i)=>`<img src="${p}" alt="${l.nom}, photo ${i+1}" data-i="${i}">`).join('');
 const lb=$('#lb');document.querySelectorAll('#gal img').forEach(im=>im.onclick=()=>{lb.querySelector('img').src=im.src;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
 $('#desc').innerHTML=`<p>${l.resume}</p>`+l.description.map(p=>`<p>${p}</p>`).join('');
 $('#eq').innerHTML=l.equipements.map(e=>`<li>${e}</li>`).join('');
