@@ -10,7 +10,7 @@ $('#mail').href='mailto:'+SITE.email;$('#mail').textContent=SITE.email;
 $('#infos-l').innerHTML=INFOS.map(t=>`<li>${t}</li>`).join('');
 $('#grid').innerHTML=LOGEMENTS.map(l=>{const nf=nextFree(l.id),today=iso(new Date());
 const tag=nf===today?'<span class="tag">Libre aujourd\'hui</span>':`<span class="tag busy">Prochaine date libre : ${nf?fr(nf):'—'}</span>`;
-return `<a class="card" href="logement.html?id=${l.id}"><img src="${photos(l)[0]}" alt="${l.nom}" loading="lazy"><div class="b"><h3>${l.nom}</h3><span class="meta">${l.court} · ${l.chambres} chambre${l.chambres>1?'s':''}${l.surface?' · '+l.surface+' m²':''}</span>${l.note?`<span class="meta">★ ${l.note} · ${l.avis} avis</span>`:'<span class="meta">Nouveau</span>'}${tag}</div></a>`}).join('')}
+return `<a class="card" href="logement.html?id=${l.id}"><img src="${photos(l)[0]}" alt="${l.nom}" loading="lazy"><div class="b"><h3>${l.nom}</h3><span class="meta">${l.court} · ${l.chambres} chambre${l.chambres>1?'s':''}${l.surface?' · '+l.surface+' m²':''}</span><span class="meta"><b>${l.prix}</b></span>${l.note?`<span class="meta">★ ${l.note} · ${l.avis} avis</span>`:'<span class="meta">Nouveau</span>'}${tag}</div></a>`}).join('')}
 function initLogement(){common();const id=new URLSearchParams(location.search).get('id'),l=LOGEMENTS.find(x=>x.id===id)||LOGEMENTS[0];
 document.title=l.nom+' · '+SITE.nom;$('#titre').textContent=l.nom;
 $('#sous').textContent=`${l.court} · ${l.chambres} chambre${l.chambres>1?'s':''} · ${l.lits}${l.surface?' · '+l.surface+' m²':''} · ${SITE.ville}`+(l.note?` · ★ ${l.note} (${l.avis} avis)`:'');
