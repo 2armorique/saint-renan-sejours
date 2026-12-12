@@ -11,7 +11,7 @@ window.LOGEMENTS = [
     resume:"Studio lumineux au rez-de-chaussée, à 150 m du centre de Saint-Renan. Accès autonome à toute heure.",
     description:["Studio de 25 m² rénové et décoré avec goût. Une pièce principale avec coin nuit et placard, une cuisine ouverte équipée et une salle d'eau avec douche, WC et sèche-serviettes.","Trois grandes fenêtres avec stores électriques. Lit double préparé avant votre arrivée, draps et serviettes fournis."],
     equipements:["Wi-Fi gratuit","Smart TV","Plaque à induction","Micro-ondes et réfrigérateur","Machine à café à capsules","Linge de lit et serviettes","Accès autonome par code","Non-fumeur"] },
-  { id:"e1g", airbnb:"https://www.airbnb.fr/rooms/1136631502388037693", nom:"Appartement 1er étage gauche", court:"Appartement pour 2 voyageurs", voyageurs:2, chambres:1, lits:"1 lit double", surface:null, nbPhotos:7,
+  { id:"e1g", airbnb:"https://www.airbnb.fr/rooms/1136631502388037693", nom:"Appartement 1er étage gauche", court:"Appartement pour 2 voyageurs", voyageurs:2, chambres:1, lits:"1 lit double", surface:30, nbPhotos:7,
     note:"4,77", avis:131, prix:"De 35 à 68 € par nuit",
     resume:"Appartement avec chambre indépendante, à quelques pas du centre médiéval. Parking gratuit devant l'immeuble.",
     description:["Appartement charmant au 1er étage sans ascenseur d'une petite copropriété paisible, récemment remis à neuf, décoré dans des tons apaisants.","Cuisine ouverte équipée, table à manger, coin salon avec canapé, chambre lumineuse avec volets électriques et literie de qualité, salle de bain avec douche."],
