@@ -109,3 +109,11 @@ textarea{min-height:100px}
 }
 section[id]{scroll-margin-top:68px}
 .demande{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.demande h3{margin-bottom:.3em}.demande .note{margin:0 0 6px}
+
+/* Partage et QR code discret */
+footer .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 20px}
+.share{display:flex;align-items:center;gap:12px}
+.share-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:transparent;color:#e6eef0;border:1px solid rgba(255,255,255,.35);border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.share-btn:hover{background:rgba(255,255,255,.1)}
+#share-msg{font-size:13px;color:#c9d6da}
+.qr{width:64px;height:64px;border-radius:6px;background:#fff;padding:3px;image-rendering:pixelated}
