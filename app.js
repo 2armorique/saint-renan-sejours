@@ -5,7 +5,7 @@ const fr=s=>{const[a,b,c]=s.split('-');return `${c}/${b}/${a}`};
 const photos=l=>Array.from({length:l.nbPhotos},(_,i)=>`img/${l.id}/${pad(i+1)}.jpg`);
 function common(){$('#brand').textContent=SITE.nom;$('#brand2').textContent=SITE.nom;$('#an').textContent=new Date().getFullYear();document.title=document.title.replace('Locations',SITE.nom)}
 function nextFree(id){const b=new Set(AVAIL[id]||[]);let d=new Date();for(let i=0;i<400;i++,d.setDate(d.getDate()+1)){if(!b.has(iso(d)))return iso(d)}return null}
-function initHome(){common();$('#maj').textContent='Disponibilités mises à jour le '+AVAIL_UPDATED+'.';
+function initHome(){common();$('#maj').textContent='Disponibilités synchronisées automatiquement avec Airbnb et Booking, dernière synchronisation le '+AVAIL_UPDATED+'.';
 $('#mail').href='mailto:'+SITE.email;$('#mail').textContent=SITE.email;
 $('#infos-l').innerHTML=INFOS.map(t=>`<li>${t}</li>`).join('');
 $('#grid').innerHTML=LOGEMENTS.map(l=>{const nf=nextFree(l.id),today=iso(new Date());
@@ -19,7 +19,7 @@ const lb=$('#lb');document.querySelectorAll('#gal img').forEach(im=>im.onclick=(
 $('#desc').innerHTML=`<p>${l.resume}</p>`+l.description.map(p=>`<p>${p}</p>`).join('');
 $('#eq').innerHTML=l.equipements.map(e=>`<li>${e}</li>`).join('');
 $('#nb').innerHTML=Array.from({length:l.voyageurs},(_,i)=>`<option>${i+1}</option>`).join('');$('#nb').value=String(Math.min(2,l.voyageurs));
-$('#maj').textContent='Disponibilités mises à jour le '+AVAIL_UPDATED+'. Demande sans engagement, confirmée par e-mail.';
+$('#maj').textContent='Disponibilités synchronisées automatiquement avec Airbnb et Booking, dernière synchronisation le '+AVAIL_UPDATED+'. Demande sans engagement, confirmée par e-mail.';
 const busy=new Set(AVAIL[l.id]||[]),today=iso(new Date());let view=new Date();view.setDate(1);let a=null,b=null;
 const lastOk=()=>{const d=new Date();d.setMonth(d.getMonth()+14);return d};
 function nightsBusy(x,y){let d=new Date(x);const e=new Date(y);for(;d<e;d.setDate(d.getDate()+1))if(busy.has(iso(d)))return true;return false}
