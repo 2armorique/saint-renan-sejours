@@ -6,7 +6,6 @@ const photos=l=>Array.from({length:l.nbPhotos},(_,i)=>`img/${l.id}/${pad(i+1)}.j
 function common(){$('#brand').textContent=SITE.nom;$('#brand2').textContent=SITE.nom;$('#an').textContent=new Date().getFullYear();document.title=document.title.replace('Locations',SITE.nom)}
 function nextFree(id){const b=new Set(AVAIL[id]||[]);let d=new Date();for(let i=0;i<400;i++,d.setDate(d.getDate()+1)){if(!b.has(iso(d)))return iso(d)}return null}
 function initHome(){common();$('#maj').textContent='Disponibilités synchronisées automatiquement avec Airbnb et Booking, dernière synchronisation le '+AVAIL_UPDATED+'.';
-$('#mail').href='mailto:'+SITE.email;$('#mail').textContent=SITE.email;
 $('#infos-l').innerHTML=INFOS.map(t=>`<li>${t}</li>`).join('');
 $('#grid').innerHTML=LOGEMENTS.map(l=>{const nf=nextFree(l.id),today=iso(new Date());
 const tag=nf===today?'<span class="tag">Libre aujourd\'hui</span>':`<span class="tag busy">Prochaine date libre : ${nf?fr(nf):'—'}</span>`;
@@ -18,8 +17,8 @@ $('#sous').insertAdjacentHTML('afterend',`<p class=\"meta\" style=\"margin:.4rem
 const lb=$('#lb');document.querySelectorAll('#gal img').forEach(im=>im.onclick=()=>{lb.querySelector('img').src=im.src;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
 $('#desc').innerHTML=`<p>${l.resume}</p>`+l.description.map(p=>`<p>${p}</p>`).join('');
 $('#eq').innerHTML=l.equipements.map(e=>`<li>${e}</li>`).join('');
-$('#nb').innerHTML=Array.from({length:l.voyageurs},(_,i)=>`<option>${i+1}</option>`).join('');$('#nb').value=String(Math.min(2,l.voyageurs));
-$('#maj').textContent='Disponibilités synchronisées automatiquement avec Airbnb et Booking, dernière synchronisation le '+AVAIL_UPDATED+'. Demande sans engagement, confirmée par e-mail.';
+$('#go').href=l.airbnb;
+$('#maj').textContent='Disponibilités synchronisées automatiquement avec Airbnb et Booking, dernière synchronisation le '+AVAIL_UPDATED+'.';
 const busy=new Set(AVAIL[l.id]||[]),today=iso(new Date());let view=new Date();view.setDate(1);let a=null,b=null;
 const lastOk=()=>{const d=new Date();d.setMonth(d.getMonth()+14);return d};
 function nightsBusy(x,y){let d=new Date(x);const e=new Date(y);for(;d<e;d.setDate(d.getDate()+1))if(busy.has(iso(d)))return true;return false}
@@ -37,9 +36,6 @@ function pick(s){const m=$('#sel');m.className='msg';
  else{ if(s<=a){ if(busy.has(s))return; a=s;m.textContent='Arrivée le '+fr(a)+'. Choisissez la date de départ.'}
   else if(nightsBusy(a,s)){m.className='msg err';m.textContent='Certaines nuits de cette période sont déjà prises. Choisissez d\'autres dates.';a=null;b=null}
   else{b=s;const n=Math.round((new Date(b)-new Date(a))/864e5);m.textContent=`Du ${fr(a)} au ${fr(b)} : ${n} nuit${n>1?'s':''}, disponible.`}}
- $('#go').disabled=!(a&&b);draw()}
+ draw()}
 $('#prev').onclick=()=>{view.setMonth(view.getMonth()-1);draw()};$('#next').onclick=()=>{if(view<lastOk()){view.setMonth(view.getMonth()+1);draw()}};
-$('#go').onclick=()=>{const n=$('#nom').value.trim(),t=$('#tel').value.trim();if(!n||!t){$('#sel').className='msg err';$('#sel').textContent='Merci d\'indiquer votre nom et un moyen de vous répondre.';return}
-const body=`Bonjour,\n\nJe souhaite réserver : ${l.nom}\nArrivée : ${fr(a)}\nDépart : ${fr(b)}\nVoyageurs : ${$('#nb').value}\nNom : ${n}\nContact : ${t}\n\nMerci de me confirmer la disponibilité et le tarif.`;
-location.href=`mailto:${SITE.email}?subject=${encodeURIComponent('Demande de réservation : '+l.nom)}&body=${encodeURIComponent(body)}`};
 draw()}
