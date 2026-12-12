@@ -6,6 +6,13 @@ const photos=l=>Array.from({length:l.nbPhotos},(_,i)=>`img/${l.id}/${pad(i+1)}.j
 function common(){$('#brand').textContent=SITE.nom;$('#brand2').textContent=SITE.nom;$('#an').textContent=new Date().getFullYear();document.title=document.title.replace('Locations',SITE.nom)}
 function nextFree(id){const b=new Set(AVAIL[id]||[]);let d=new Date();for(let i=0;i<400;i++,d.setDate(d.getDate()+1)){if(!b.has(iso(d)))return iso(d)}return null}
 function initHome(){common();$('#maj').textContent='Disponibilités synchronisées automatiquement avec Airbnb et Booking, dernière synchronisation le '+AVAIL_UPDATED+'.';
+const fl=$('#f-log');if(fl){fl.innerHTML=LOGEMENTS.map(l=>`<option value="${l.id}">${l.nom}</option>`).join('');const fn=$('#f-nb');const fill=()=>{const l=LOGEMENTS.find(x=>x.id===fl.value);fn.innerHTML=Array.from({length:l.voyageurs},(_,i)=>`<option>${i+1}</option>`).join('')};fl.onchange=fill;fill();
+const t=iso(new Date());$('#f-arr').min=t;$('#f-dep').min=t;$('#f-arr').onchange=()=>{$('#f-dep').min=$('#f-arr').value||t};
+const ep=window.SITE&&SITE.formEndpoint;const st=$('#f-state'),go=$('#f-go');
+if(ep){st.textContent='';st.className='msg';go.disabled=false}
+$('#contact-form').onsubmit=async e=>{e.preventDefault();if(!ep)return;const f=e.target;if(!f.arrivee.value||!f.depart.value||f.depart.value<=f.arrivee.value||!f.email.value){st.className='msg err';st.textContent='Merci de vérifier les dates (départ après arrivée) et votre e-mail.';return}
+go.disabled=true;st.className='msg';st.textContent='Envoi en cours…';
+try{const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});const j=await r.json().catch(()=>({}));if(r.ok&&j.success!==false){st.textContent='Votre demande a bien été envoyée.';f.reset();fill()}else throw 0}catch(_){st.className='msg err';st.textContent='L\'envoi a échoué. Votre demande n\'a pas été transmise ; merci de réessayer plus tard.';go.disabled=false}}}
 $('#infos-l').innerHTML=INFOS.map(t=>`<li>${t}</li>`).join('');
 $('#grid').innerHTML=LOGEMENTS.map(l=>{const nf=nextFree(l.id),today=iso(new Date());
 const tag=nf===today?'<span class="tag">Libre aujourd\'hui</span>':`<span class="tag busy">Prochaine date libre : ${nf?fr(nf):'—'}</span>`;
