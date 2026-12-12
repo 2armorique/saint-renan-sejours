@@ -108,3 +108,4 @@ textarea{min-height:100px}
  header.top nav:not(#nav) a{font-size:13px;padding:10px 0 10px 8px;white-space:nowrap}
 }
 section[id]{scroll-margin-top:68px}
+.demande{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.demande h3{margin-bottom:.3em}.demande .note{margin:0 0 6px}

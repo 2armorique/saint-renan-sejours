@@ -5,15 +5,16 @@ const fr=s=>{const[a,b,c]=s.split('-');return `${c}/${b}/${a}`};
 const photos=l=>Array.from({length:l.nbPhotos},(_,i)=>`img/${l.id}/${pad(i+1)}.jpg`);
 function common(){$('#brand').textContent=SITE.nom;$('#brand2').textContent=SITE.nom;$('#an').textContent=new Date().getFullYear();document.title=document.title.replace('Locations',SITE.nom)}
 function nextFree(id){const b=new Set(AVAIL[id]||[]);let d=new Date();for(let i=0;i<400;i++,d.setDate(d.getDate()+1)){if(!b.has(iso(d)))return iso(d)}return null}
-function initHome(){common();$('#maj').textContent='Disponibilités synchronisées automatiquement avec Airbnb et Booking, dernière synchronisation le '+AVAIL_UPDATED+'.';
-const fl=$('#f-log');if(fl){fl.innerHTML=LOGEMENTS.map(l=>`<option value="${l.id}">${l.nom}</option>`).join('');const fn=$('#f-nb');const fill=()=>{const l=LOGEMENTS.find(x=>x.id===fl.value);fn.innerHTML=Array.from({length:l.voyageurs},(_,i)=>`<option>${i+1}</option>`).join('')};fl.onchange=fill;fill();
+function setupForm(fixed){const fl=$('#f-log');if(fl){fl.innerHTML=LOGEMENTS.map(l=>`<option value="${l.id}">${l.nom}</option>`).join('');const fn=$('#f-nb');const fill=()=>{const l=LOGEMENTS.find(x=>x.id===fl.value);fn.innerHTML=Array.from({length:l.voyageurs},(_,i)=>`<option>${i+1}</option>`).join('')};fl.onchange=fill;if(fixed){fl.value=fixed;fl.previousElementSibling.style.display='none';fl.style.display='none'}fill();
 const t=iso(new Date());$('#f-arr').min=t;$('#f-dep').min=t;$('#f-arr').onchange=()=>{$('#f-dep').min=$('#f-arr').value||t};
 const ep=window.SITE&&(SITE.accessKey?'https://api.web3forms.com/submit':SITE.formEndpoint);const st=$('#f-state'),go=$('#f-go');
 if(ep){st.textContent='';st.className='msg';go.disabled=false}else{st.className='msg err';st.textContent='L\'envoi du formulaire n\'est pas encore activé : aucune demande ne peut être transmise pour le moment.'}
 $('#contact-form').onsubmit=async e=>{e.preventDefault();if(!ep)return;const f=e.target;if(!f.arrivee.value||!f.depart.value||f.depart.value<=f.arrivee.value||!f.email.value){st.className='msg err';st.textContent='Merci de vérifier les dates (départ après arrivée) et votre e-mail.';return}
 go.disabled=true;st.className='msg';st.textContent='Envoi en cours…';
 try{const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({access_key:SITE.accessKey||undefined,subject:'Demande de séjour - '+(f.logement.selectedOptions[0]||{}).text+' - du '+f.arrivee.value+' au '+f.depart.value,from_name:SITE.nom},Object.fromEntries(new FormData(f)),(()=>{const l=LOGEMENTS.find(x=>x.id===f.logement.value);const n=Math.round((new Date(f.depart.value)-new Date(f.arrivee.value))/864e5);return{nuits:String(n),lien_reservation_airbnb:l.airbnb+'?check_in='+f.arrivee.value+'&check_out='+f.depart.value+'&adults='+f.voyageurs.value,prix_airbnb:'Prix non calculé automatiquement : ouvrez le lien ci-dessus, Airbnb affiche le total pour ces dates et ce nombre de voyageurs.'}})()))});const j=await r.json().catch(()=>({}));if(r.ok&&j.success!==false){st.textContent='Votre demande a bien été envoyée.';f.reset();fill()}else throw 0}catch(_){st.className='msg err';st.textContent='L\'envoi a échoué. Votre demande n\'a pas été transmise ; merci de réessayer plus tard.';go.disabled=false}}}
-$('#infos-l').innerHTML=INFOS.map(t=>`<li>${t}</li>`).join('');
+}
+function initHome(){common();$('#maj').textContent='Disponibilités synchronisées automatiquement avec Airbnb et Booking, dernière synchronisation le '+AVAIL_UPDATED+'.';
+setupForm(); $('#infos-l').innerHTML=INFOS.map(t=>`<li>${t}</li>`).join('');
 $('#grid').innerHTML=LOGEMENTS.map(l=>{const nf=nextFree(l.id),today=iso(new Date());
 const tag=nf===today?'<span class="tag">Libre aujourd\'hui</span>':`<span class="tag busy">Prochaine date libre : ${nf?fr(nf):'—'}</span>`;
 return `<a class="card" href="logement.html?id=${l.id}"><img src="${photos(l)[0]}" alt="${l.nom}" loading="lazy"><div class="b"><h3>${l.nom}</h3><span class="meta">${l.court} · ${l.chambres} chambre${l.chambres>1?'s':''}${l.surface?' · '+l.surface+' m²':''}</span><span class="meta"><b>${l.prix}</b></span>${l.note?`<span class="meta">★ ${l.note} · ${l.avis} avis</span>`:'<span class="meta">Nouveau</span>'}${tag}</div></a>`}).join('')}
@@ -24,7 +25,7 @@ $('#sous').insertAdjacentHTML('afterend',`<p class=\"meta\" style=\"margin:.4rem
 const lb=$('#lb');document.querySelectorAll('#gal img').forEach(im=>im.onclick=()=>{lb.querySelector('img').src=im.src;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
 $('#desc').innerHTML=`<p>${l.resume}</p>`+l.description.map(p=>`<p>${p}</p>`).join('');
 $('#eq').innerHTML=l.equipements.map(e=>`<li>${e}</li>`).join('');
-$('#go').href=l.airbnb;
+$('#go').href=l.airbnb;setupForm(l.id);
 $('#maj').textContent='Disponibilités synchronisées automatiquement avec Airbnb et Booking, dernière synchronisation le '+AVAIL_UPDATED+'.';
 const busy=new Set(AVAIL[l.id]||[]),today=iso(new Date());let view=new Date();view.setDate(1);let a=null,b=null;
 const lastOk=()=>{const d=new Date();d.setMonth(d.getMonth()+14);return d};
@@ -42,7 +43,7 @@ function pick(s){const m=$('#sel');m.className='msg';
  if(!a||(a&&b)){ if(busy.has(s)){return} a=s;b=null;m.textContent='Arrivée le '+fr(a)+'. Choisissez la date de départ.'}
  else{ if(s<=a){ if(busy.has(s))return; a=s;m.textContent='Arrivée le '+fr(a)+'. Choisissez la date de départ.'}
   else if(nightsBusy(a,s)){m.className='msg err';m.textContent='Certaines nuits de cette période sont déjà prises. Choisissez d\'autres dates.';a=null;b=null}
-  else{b=s;const n=Math.round((new Date(b)-new Date(a))/864e5);m.textContent=`Du ${fr(a)} au ${fr(b)} : ${n} nuit${n>1?'s':''}, disponible.`}}
+  else{b=s;if($('#f-arr')){$('#f-arr').value=a;$('#f-dep').value=b}const n=Math.round((new Date(b)-new Date(a))/864e5);m.textContent=`Du ${fr(a)} au ${fr(b)} : ${n} nuit${n>1?'s':''}, disponible.`}}
  draw()}
 $('#prev').onclick=()=>{view.setMonth(view.getMonth()-1);draw()};$('#next').onclick=()=>{if(view<lastOk()){view.setMonth(view.getMonth()+1);draw()}};
 draw()}
